@@ -13,6 +13,20 @@ Open `web/index.html` locally (or deploy via GitHub Pages) to explore all **6 la
 5. **Z-Transform & Pole-Zero Lab** — Draggable pole on the Z-plane unit circle with live coupled **Impulse Response `h[n]`**, **Frequency Response `|H(e^{jω})|`**, stability indicator, and DSP presets.
 6. **Maze Race** — Playable browser port of the Python curses maze game against a greedy AI path-seeker with adjustable wall density.
 
+## Standalone Sub-Repositories
+
+Each Python sub-project is also published as its own public repo with its own `README.md`, `.gitignore`, and `requirements.txt`:
+
+| Sub-project | Repository | Key dependencies |
+| :--- | :--- | :--- |
+| **3D Shape Rotator** | https://github.com/ASM0107/3d-shape-rotator | `matplotlib`, `numpy` *(+ stdlib `tkinter`)* |
+| **Heart Curve** | https://github.com/ASM0107/heart-curve | `matplotlib`, `numpy`, `pillow` |
+| **Polar Heart** | https://github.com/ASM0107/polar-heart | `matplotlib`, `numpy`, `pillow` |
+| **Graphing Calculator** | https://github.com/ASM0107/graphing-calculator | `matplotlib`, `numpy`, `sympy` *(+ stdlib `tkinter`)* |
+| **Z-Transform App** | https://github.com/ASM0107/z-transform-app | `numpy`, `matplotlib`, `sympy`, `streamlit` |
+| **Maze Race** | https://github.com/ASM0107/maze-race | `windows-curses` *(Windows only; stdlib `curses` elsewhere)* |
+| **2.5D Fighter Prototype** | https://github.com/ASM0107/fighter-prototype | `pygame` |
+
 ## Python Source Archive
 
 - `math-and-coding-visuals/`
