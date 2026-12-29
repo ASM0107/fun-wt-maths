@@ -29,14 +29,16 @@ Each Python sub-project is also published as its own public repo with its own `R
 
 ## Python Source Archive
 
-- `math-and-coding-visuals/`
-  - `3D rotation/Rotating Cube.py` — Tkinter + Matplotlib 3D shape rotator
-  - `Graphing calc/graphic calc.py` — Tkinter + SymPy graphic calculator
+Each folder includes its own `README.md`, `requirements.txt`, and `.gitignore` (or install everything at once from the root `requirements.txt`).
+
+- `math-and-coding-visuals/` *(category index in [`math-and-coding-visuals/README.md`](math-and-coding-visuals/README.md))*
+  - `3D rotation/` — Tkinter + Matplotlib 3D shape rotator (`Rotating Cube.py`)
+  - `Graphing calc/` — Tkinter + SymPy graphic calculator (`graphic calc.py`)
   - `Heart equation/` — Implicit heart contour & pulse animation GIF generator
   - `Polar Heart/` — Polar cardioid plot & tracing animation
-  - `Bipolar Disorder/game.py` — Curses terminal maze race
+  - `Bipolar Disorder/` — Curses terminal maze race (`game.py`)
 - `z-transform-app/` — SymPy inverse Z-transform core logic, Tkinter GUI, and Streamlit app
-- `summer-misc-main.py` — Pygame 2.5D fighter prototype
+- `fighter-prototype/` — Pygame 2.5D fighter prototype (`main.py`)
 
 ## Deployment
 

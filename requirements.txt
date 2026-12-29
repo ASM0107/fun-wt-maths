@@ -1,0 +1,8 @@
+# Combined dependencies for all Python sub-projects in fun-wt-maths
+matplotlib
+numpy
+pillow
+sympy
+streamlit
+pygame
+windows-curses; sys_platform == "win32"
