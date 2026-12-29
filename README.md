@@ -1,0 +1,31 @@
+# Fun wt Maths
+
+An interactive math playground monorepo combining Python math/DSP visualizations with a zero-dependency browser studio in `web/` (configured for GitHub Pages via GitHub Actions).
+
+## Interactive Web Playground (`web/`)
+
+Open `web/index.html` locally (or deploy via GitHub Pages) to explore all **6 labs** in real time:
+
+1. **3D Shape Rotator** — Drag-to-orbit & zoom Cube, Sphere, Torus, Helix, Klein Bottle, Möbius Strip, and 3D Parametric Knot with wireframe, depth-shaded, and point-cloud modes.
+2. **Heart Curve Studio** — Live implicit heart contour `(scale · (x² + y² - 1))³ = x²y³` with pulsing animation, glow field, and parametric heart overlay.
+3. **Polar Cardioid Tracer** — Animated `r = a + b · sin(kθ + φ)` explorer with presets (Cardioid, Limaçon, Rose curves, Butterfly, Spiral) and live `(θ, r, x, y)` readout.
+4. **Graphing Calculator** — Multi-equation plotter with safe expression parser, pan/zoom, hover crosshair, tangent line `f'(x)`, and built-in scientific calculator.
+5. **Z-Transform & Pole-Zero Lab** — Draggable pole on the Z-plane unit circle with live coupled **Impulse Response `h[n]`**, **Frequency Response `|H(e^{jω})|`**, stability indicator, and DSP presets.
+6. **Maze Race** — Playable browser port of the Python curses maze game against a greedy AI path-seeker with adjustable wall density.
+
+## Python Source Archive
+
+- `math-and-coding-visuals/`
+  - `3D rotation/Rotating Cube.py` — Tkinter + Matplotlib 3D shape rotator
+  - `Graphing calc/graphic calc.py` — Tkinter + SymPy graphic calculator
+  - `Heart equation/` — Implicit heart contour & pulse animation GIF generator
+  - `Polar Heart/` — Polar cardioid plot & tracing animation
+  - `Bipolar Disorder/game.py` — Curses terminal maze race
+- `z-transform-app/` — SymPy inverse Z-transform core logic, Tkinter GUI, and Streamlit app
+- `summer-misc-main.py` — Pygame 2.5D fighter prototype
+
+## Deployment
+
+Pushing to `main` triggers [`.github/workflows/pages.yml`](.github/workflows/pages.yml) to deploy `./web` to GitHub Pages.
+
+> Note: GitHub Pages on a **private** repository requires GitHub Pro, Team, or Enterprise. On a free plan, either switch the repository visibility to **public** or serve `web/` locally (`python -m http.server -d web 8080`).

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fun wt Maths — Interactive Playground</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">∫</span>
+      <div>
+        <h1>Fun wt Maths</h1>
+        <p>Interactive math, geometry &amp; DSP studio</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Math labs">
+      <button class="tab active" data-tab="shape3d" role="tab" aria-selected="true">3D Shapes</button>
+      <button class="tab" data-tab="heart" role="tab" aria-selected="false">Heart Curve</button>
+      <button class="tab" data-tab="polar" role="tab" aria-selected="false">Polar Tracer</button>
+      <button class="tab" data-tab="graph" role="tab" aria-selected="false">Graph Calc</button>
+      <button class="tab" data-tab="ztransform" role="tab" aria-selected="false">Z-Transform</button>
+      <button class="tab" data-tab="maze" role="tab" aria-selected="false">Maze Race</button>
+    </nav>
+  </header>
+
+  <main class="workspace">
+    <!-- 1. 3D SHAPE ROTATOR -->
+    <section id="panel-shape3d" class="panel active" role="tabpanel">
+      <div class="canvas-card">
+        <canvas id="canvas-3d"></canvas>
+        <div class="hud">Drag to orbit · Scroll to zoom</div>
+      </div>
+      <aside class="controls">
+        <h2>3D Shape Rotator</h2>
+        <p class="subtitle">Web port of <code>Rotating Cube.py</code></p>
+        <label class="field">
+          <span>Shape</span>
+          <select id="s3d-shape">
+            <option value="cube">Cube</option>
+            <option value="sphere">Sphere</option>
+            <option value="torus" selected>Torus</option>
+            <option value="helix">Helix</option>
+            <option value="klein">Klein Bottle</option>
+            <option value="mobius">Möbius Strip</option>
+            <option value="trefoil">Parametric Trefoil Knot</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Render Mode</span>
+          <select id="s3d-mode">
+            <option value="wire" selected>Wireframe</option>
+            <option value="points">Point Cloud</option>
+            <option value="both">Wireframe + Depth Glow</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Palette</span>
+          <select id="s3d-palette">
+            <option value="aurora" selected>Aurora (Cyan / Violet)</option>
+            <option value="sunset">Sunset (Coral / Gold)</option>
+            <option value="matrix">Neon Emerald</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Rotation Speed <strong id="s3d-speed-val">1.0×</strong></span>
+          <input id="s3d-speed" type="range" min="0" max="4" step="0.1" value="1" />
+        </label>
+        <label class="field">
+          <span>Field of View <strong id="s3d-fov-val">520</strong></span>
+          <input id="s3d-fov" type="range" min="240" max="900" step="10" value="520" />
+        </label>
+        <label class="toggle">
+          <input id="s3d-axes" type="checkbox" checked />
+          <span>Show 3D coordinate axes</span>
+        </label>
+        <div class="btn-row">
+          <button id="s3d-play" class="btn primary">Pause</button>
+          <button id="s3d-reset" class="btn">Reset View</button>
+        </div>
+        <div class="formula-box" id="s3d-formula"></div>
+      </aside>
+    </section>
+
+    <!-- 2. HEART CURVE STUDIO -->
+    <section id="panel-heart" class="panel" role="tabpanel">
+      <div class="canvas-card">
+        <canvas id="canvas-heart"></canvas>
+        <div class="hud" id="heart-hud">(s(x² + y² − 1))³ = x²y³</div>
+      </div>
+      <aside class="controls">
+        <h2>Heart Curve Studio</h2>
+        <p class="subtitle">From <code>heart equation.py</code> &amp; <code>heart animation.py</code></p>
+        <label class="field">
+          <span>Equation Mode</span>
+          <select id="heart-mode">
+            <option value="implicit" selected>Implicit Contour</option>
+            <option value="parametric">Parametric Curve</option>
+            <option value="both">Overlay Both</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Scale Factor (s) <strong id="heart-scale-val">1.00</strong></span>
+          <input id="heart-scale" type="range" min="0.7" max="1.45" step="0.01" value="1" />
+        </label>
+        <label class="field">
+          <span>Pulse Amplitude <strong id="heart-amp-val">0.10</strong></span>
+          <input id="heart-amp" type="range" min="0" max="0.28" step="0.01" value="0.10" />
+        </label>
+        <label class="field">
+          <span>Pulse Speed <strong id="heart-speed-val">1.2×</strong></span>
+          <input id="heart-speed" type="range" min="0.2" max="4" step="0.1" value="1.2" />
+        </label>
+        <label class="toggle">
+          <input id="heart-glow" type="checkbox" checked />
+          <span>Show scalar field glow (F &lt; 0)</span>
+        </label>
+        <div class="btn-row">
+          <button id="heart-play" class="btn primary">Pause Pulse</button>
+          <button id="heart-reset" class="btn">Reset</button>
+        </div>
+        <div class="formula-box">
+          <strong>Implicit:</strong> (s(x² + y² − 1))³ − x²y³ = 0<br />
+          <strong>Parametric:</strong> x = 16sin³t, y = 13cos t − 5cos 2t − 2cos 3t − cos 4t
+        </div>
+      </aside>
+    </section>
+
+    <!-- 3. POLAR CARDIOID TRACER -->
+    <section id="panel-polar" class="panel" role="tabpanel">
+      <div class="canvas-card">
+        <canvas id="canvas-polar"></canvas>
+        <div class="hud" id="polar-hud">θ = 0.00 rad · r = 1.00</div>
+      </div>
+      <aside class="controls">
+        <h2>Polar Cardioid Tracer</h2>
+        <p class="subtitle">From <code>Polar Heart/</code> — r = a + b·sin(kθ + φ)</p>
+        <div class="preset-grid">
+          <button class="chip" data-polar="1,-1,1,0">Cardioid</button>
+          <button class="chip" data-polar="0.6,-1,1,0">Limaçon</button>
+          <button class="chip" data-polar="0,1.6,2,0">4-Petal Rose</button>
+          <button class="chip" data-polar="0,1.6,5,0">5-Petal Rose</button>
+          <button class="chip" data-polar="1,0.5,3,1.57">Clover</button>
+          <button class="chip" data-polar="0.3,1.4,4,0">Star</button>
+        </div>
+        <label class="field">
+          <span>a (offset) <strong id="polar-a-val">1.00</strong></span>
+          <input id="polar-a" type="range" min="-2" max="2" step="0.05" value="1" />
+        </label>
+        <label class="field">
+          <span>b (amplitude) <strong id="polar-b-val">-1.00</strong></span>
+          <input id="polar-b" type="range" min="-2" max="2" step="0.05" value="-1" />
+        </label>
+        <label class="field">
+          <span>k (frequency) <strong id="polar-k-val">1</strong></span>
+          <input id="polar-k" type="range" min="1" max="9" step="1" value="1" />
+        </label>
+        <label class="field">
+          <span>φ (phase) <strong id="polar-p-val">0.00</strong></span>
+          <input id="polar-p" type="range" min="0" max="6.28" step="0.05" value="0" />
+        </label>
+        <label class="field">
+          <span>Trace Angle θ <strong id="polar-theta-val">0.00 rad</strong></span>
+          <input id="polar-theta" type="range" min="0" max="6.28318" step="0.01" value="6.28318" />
+        </label>
+        <div class="btn-row">
+          <button id="polar-play" class="btn primary">Pause Trace</button>
+          <button id="polar-restart" class="btn">Restart</button>
+        </div>
+        <div class="formula-box" id="polar-readout"></div>
+      </aside>
+    </section>
+
+    <!-- 4. GRAPHING CALCULATOR -->
+    <section id="panel-graph" class="panel" role="tabpanel">
+      <div class="canvas-card">
+        <canvas id="canvas-graph"></canvas>
+        <div class="hud" id="graph-hud">Drag to pan · Scroll to zoom · Hover to inspect</div>
+      </div>
+      <aside class="controls">
+        <h2>Graphing Calculator</h2>
+        <p class="subtitle">Web port of <code>graphic calc.py</code></p>
+        <div class="eq-input-row">
+          <input id="graph-input" type="text" placeholder="e.g. sin(x) * x" value="sin(x) * x" aria-label="Function expression" />
+          <button id="graph-add" class="btn primary">Plot</button>
+        </div>
+        <div class="preset-grid">
+          <button class="chip" data-eq="x^3 - 3*x">x³−3x</button>
+          <button class="chip" data-eq="exp(-x^2/5)*cos(4*x)">Wavelet</button>
+          <button class="chip" data-eq="tan(x)">tan(x)</button>
+          <button class="chip" data-eq="abs(sin(2*x))">|sin 2x|</button>
+        </div>
+        <div id="graph-error" class="error-msg" role="alert"></div>
+        <ul id="graph-list" class="eq-list"></ul>
+        <label class="toggle">
+          <input id="graph-tangent" type="checkbox" checked />
+          <span>Show hover tangent line f'(x)</span>
+        </label>
+        <div class="btn-row">
+          <button id="graph-zoom-in" class="btn">Zoom +</button>
+          <button id="graph-zoom-out" class="btn">Zoom −</button>
+          <button id="graph-reset" class="btn">Reset</button>
+        </div>
+        <div class="mini-calc">
+          <label class="field">
+            <span>Quick Evaluate</span>
+            <input id="sci-input" type="text" placeholder="e.g. sqrt(2)^3 + sin(pi/4)" value="sqrt(2)^3 + sin(pi/4)" />
+          </label>
+          <div class="sci-result" id="sci-result">= 3.535534</div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 5. Z-TRANSFORM LAB -->
+    <section id="panel-ztransform" class="panel" role="tabpanel">
+      <div class="z-grid">
+        <div class="canvas-card z-plane-card">
+          <canvas id="canvas-zplane"></canvas>
+          <div class="hud">Drag the pole (×) inside or outside the unit circle!</div>
+        </div>
+        <div class="canvas-card z-sub-card">
+          <canvas id="canvas-impulse"></canvas>
+          <div class="hud">Impulse Response h[n]</div>
+        </div>
+        <div class="canvas-card z-sub-card">
+          <canvas id="canvas-freq"></canvas>
+          <div class="hud">Frequency Response |H(e<sup>jω</sup>)|</div>
+        </div>
+      </div>
+      <aside class="controls">
+        <h2>Z-Transform Lab</h2>
+        <p class="subtitle">From <code>z-transform-app/</code> — interactive pole-zero explorer</p>
+        <div id="z-status" class="status-badge stable">STABLE (|p| &lt; 1)</div>
+        <div class="preset-grid">
+          <button class="chip" data-z="0.8,0,0,0">Decay 0.8ⁿ</button>
+          <button class="chip" data-z="0.85,0.6,1,0">Damped Cos</button>
+          <button class="chip" data-z="0.92,1.1,1,0">Resonator</button>
+          <button class="chip" data-z="1.08,0.4,1,0">Unstable</button>
+          <button class="chip" data-z="0.7,0,0,-1">Low-Pass</button>
+          <button class="chip" data-z="0.6,0,0,1">High-Pass</button>
+        </div>
+        <label class="field">
+          <span>Pole Radius |p| <strong id="z-r-val">0.85</strong></span>
+          <input id="z-r" type="range" min="0" max="1.25" step="0.01" value="0.85" />
+        </label>
+        <label class="field">
+          <span>Pole Angle ω₀ <strong id="z-w-val">0.60 rad</strong></span>
+          <input id="z-w" type="range" min="0" max="3.14" step="0.02" value="0.60" />
+        </label>
+        <label class="toggle">
+          <input id="z-conj" type="checkbox" checked />
+          <span>Complex conjugate pole pair</span>
+        </label>
+        <label class="field">
+          <span>Real Zero z₀ <strong id="z-zero-val">0.00</strong></span>
+          <input id="z-zero" type="range" min="-1.5" max="1.5" step="0.05" value="0" />
+        </label>
+        <div class="formula-box" id="z-formula"></div>
+      </aside>
+    </section>
+
+    <!-- 6. MAZE RACE -->
+    <section id="panel-maze" class="panel" role="tabpanel">
+      <div class="canvas-card">
+        <canvas id="canvas-maze"></canvas>
+        <div class="hud" id="maze-hud">Use Arrow keys or WASD to reach the golden X before the AI!</div>
+      </div>
+      <aside class="controls">
+        <h2>Maze Race</h2>
+        <p class="subtitle">Browser port of <code>Bipolar Disorder/game.py</code></p>
+        <div id="maze-status" class="status-badge stable">Race in progress</div>
+        <label class="field">
+          <span>Wall Density <strong id="maze-density-val">26%</strong></span>
+          <input id="maze-density" type="range" min="10" max="42" step="2" value="26" />
+        </label>
+        <div class="btn-row">
+          <button id="maze-new" class="btn primary">New Maze</button>
+          <button id="maze-reset" class="btn">Replay Same</button>
+        </div>
+        <div class="dpad" aria-label="Touch directional controls">
+          <button class="btn dpad-up" data-dir="up">↑</button>
+          <button class="btn dpad-left" data-dir="left">←</button>
+          <button class="btn dpad-down" data-dir="down">↓</button>
+          <button class="btn dpad-right" data-dir="right">→</button>
+        </div>
+        <div class="formula-box">
+          <strong style="color:#38bdf8">■ P1 (You)</strong> · <strong style="color:#fb7185">■ AI (Greedy)</strong> · <strong style="color:#fbbf24">★ Target</strong><br />
+          Steps taken: <strong id="maze-steps">0</strong>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
